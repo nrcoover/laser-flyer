@@ -1,6 +1,11 @@
-[gd_scene load_steps=2 format=3 uid="uid://fuqi24i3oyk7"]
+[gd_scene load_steps=3 format=3 uid="uid://fuqi24i3oyk7"]
 
 [ext_resource type="Script" uid="uid://bx63eyxqao3oj" path="res://Scenes/Game/Game.cs" id="1_iukft"]
+[ext_resource type="Texture2D" uid="uid://bhh5jqabgyd1g" path="res://Assets/background/rocks_2.png" id="2_gwu2e"]
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_iukft")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(328, 290)
+texture = ExtResource("2_gwu2e")
