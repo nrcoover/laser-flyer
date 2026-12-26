@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://dufh58yvyaq3n"]
+[gd_scene load_steps=8 format=3 uid="uid://dufh58yvyaq3n"]
 
 [ext_resource type="Texture2D" uid="uid://ilbl50kh6f0o" path="res://Assets/plane/planes_sheet.png" id="1_c1i0r"]
+[ext_resource type="Script" uid="uid://ot16jxiwek2o" path="res://Scenes/Plane/Plane.cs" id="1_p0ear"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_p0ear"]
 atlas = ExtResource("1_c1i0r")
@@ -38,13 +39,14 @@ animations = [{
 radius = 29.15476
 
 [node name="Plane" type="CharacterBody2D"]
+script = ExtResource("1_p0ear")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 scale = Vector2(0.75, 0.75)
 sprite_frames = SubResource("SpriteFrames_k87n1")
 animation = &"fly"
 autoplay = "fly"
-frame_progress = 0.073874004
+frame_progress = 0.94522846
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(4, 0)
