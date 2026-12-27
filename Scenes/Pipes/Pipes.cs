@@ -13,20 +13,29 @@ public partial class Pipes : Node2D
 	[Export] private Timer _lifeTimer;
 	
 
+	private Animation _uniqueFlashAnimation;
 	private bool _isSetForDestruction;
+	private bool _destructionCheckHandled;
+	private string _uniqueAnimationName;
 
 
 	public override void _Ready()
 	{
-		SubscribeToSignals();
 		InitializeVariables();
-		GD.Print($"Is Set for Destruction: {_laserAnimator.GetAnimation(Constants.Animations.Laser.Flash).LoopMode}");
+		
+		SubscribeToSignals();
+
+		BeginUniqueAnimation();
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
 		HandleScrollMovement(delta);
-		HandleSelfDestructCheck();
+
+		if (!_destructionCheckHandled)
+		{
+			HandleSelfDestructCheck();
+		}
 	}
 
 
@@ -42,6 +51,7 @@ public partial class Pipes : Node2D
 
 	private void OnScreenExited()
 	{
+		GD.Print($"{this.Name}: On Screen Exited!");
 		_isSetForDestruction = true;
 	}
 
@@ -52,8 +62,10 @@ public partial class Pipes : Node2D
 
 	private void OnLaserFlashAnimationFinished(StringName animationName)
 	{
-		if (animationName == Constants.Animations.Laser.Flash)
+		GD.Print($"{this.Name}: On Laser Flash Animation Finished!");
+		if (animationName == _uniqueAnimationName)
 		{
+			_laserAnimator.GetAnimationLibrary("").RemoveAnimation(_uniqueAnimationName);
 			QueueFree();
 		}
 	}
@@ -77,20 +89,8 @@ public partial class Pipes : Node2D
 			return;
 		}
 
-		if (_laserAnimator is null)
-		{
-			GD.PrintErr ("ERROR: No Laser Animator Found!");
-			return;
-		}
-
-		Animation animation = _laserAnimator.GetAnimation(Constants.Animations.Laser.Flash);
-		
-		if (animation != null)
-		{
-			animation.LoopMode = Animation.LoopModeEnum.None;
-		}
-
 		SetAnimationLoopMode(Animation.LoopModeEnum.None);
+		_destructionCheckHandled = true;
 	}
 
 #endregion
@@ -101,18 +101,39 @@ public partial class Pipes : Node2D
 
 	private void InitializeVariables()
 	{
-		SetAnimationLoopMode(Animation.LoopModeEnum.Linear);
 		_isSetForDestruction = false;
+		_destructionCheckHandled = false;
+		_uniqueAnimationName = $"{Name}_{Constants.Animations.Laser.Flash}";
+		CreateUniqueAnimationForInstance();
+	}
+
+	private void CreateUniqueAnimationForInstance()
+	{
+		Animation animation = _laserAnimator.GetAnimation(Constants.Animations.Laser.Flash);
+
+		if (animation is null)
+		{
+			GD.PrintErr("Animation not found!");
+			return;
+		}
+
+		_uniqueFlashAnimation = (Animation)animation.Duplicate();
+		
+		if (_uniqueFlashAnimation != null)
+		{
+			_laserAnimator.GetAnimationLibrary("").AddAnimation(_uniqueAnimationName, _uniqueFlashAnimation);
+		}
 	}
 
 	private void SetAnimationLoopMode(Animation.LoopModeEnum loopMode)
 	{
-		Animation animation = _laserAnimator.GetAnimation(Constants.Animations.Laser.Flash);
-		
-		if (animation != null)
-		{
-			animation.LoopMode = loopMode;
-		}
+		_uniqueFlashAnimation.LoopMode = loopMode;
+		GD.Print($"{this.Name}: Set animation loop mode to: {loopMode}");
+	}
+
+	private void BeginUniqueAnimation()
+	{
+		_laserAnimator.Play(_uniqueAnimationName);
 	}
 
 #endregion

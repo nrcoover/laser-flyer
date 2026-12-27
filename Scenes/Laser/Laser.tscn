@@ -76,7 +76,6 @@ shape = SubResource("RectangleShape2D_nhk4o")
 libraries = {
 &"": SubResource("AnimationLibrary_g6hyc")
 }
-autoplay = "flash"
 
 [node name="LaserBuzz" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("3_peav1")
