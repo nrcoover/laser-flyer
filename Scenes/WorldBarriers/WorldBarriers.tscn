@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://cf0tx75q1lphj"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_s5n6h"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_y7sin"]
+
+[node name="WorldBarriers" type="StaticBody2D"]
+
+[node name="TopBarrier" type="CollisionShape2D" parent="."]
+shape = SubResource("WorldBoundaryShape2D_s5n6h")
+
+[node name="BottomBarrier" type="CollisionShape2D" parent="."]
+position = Vector2(0, 648)
+shape = SubResource("WorldBoundaryShape2D_y7sin")

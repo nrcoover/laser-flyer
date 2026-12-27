@@ -3,6 +3,8 @@ using LaserFlyer.Constants;
 
 public partial class Plane : CharacterBody2D
 {
+	[Export] AnimatedSprite2D _animator;
+
 	const float JUMP_POWER = -350.0f;
 
 	float _gravity = ProjectSettings.GetSetting("physics/2d/default_gravity").AsSingle(); // returns float from Variant
@@ -17,6 +19,7 @@ public partial class Plane : CharacterBody2D
 	{
 		ApplyGravity(delta);
 		MoveAndSlide();
+		ProcessFloorCheck();
 	}
 
   public override void _UnhandledInput(InputEvent @event)
@@ -59,5 +62,19 @@ public partial class Plane : CharacterBody2D
 		velocity.Y = JUMP_POWER;
 
 		return velocity;
+	}
+
+	private void ProcessFloorCheck()
+	{
+		if (IsOnFloor())
+		{
+			Die();
+		}
+	}
+
+	private void Die()
+	{
+		SetPhysicsProcess(false);
+		_animator.Stop();
 	}
 }

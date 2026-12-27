@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://fuqi24i3oyk7"]
+[gd_scene load_steps=5 format=3 uid="uid://fuqi24i3oyk7"]
 
 [ext_resource type="Script" uid="uid://bx63eyxqao3oj" path="res://Scenes/Game/Game.cs" id="1_iukft"]
 [ext_resource type="Texture2D" uid="uid://bhh5jqabgyd1g" path="res://Assets/background/rocks_2.png" id="2_gwu2e"]
 [ext_resource type="PackedScene" uid="uid://dufh58yvyaq3n" path="res://Scenes/Plane/Plane.tscn" id="3_xbxml"]
+[ext_resource type="PackedScene" uid="uid://cf0tx75q1lphj" path="res://Scenes/WorldBarriers/WorldBarriers.tscn" id="4_ln2h6"]
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_iukft")
@@ -13,3 +14,5 @@ texture = ExtResource("2_gwu2e")
 
 [node name="Plane" parent="." instance=ExtResource("3_xbxml")]
 position = Vector2(132, 203)
+
+[node name="WorldBarriers" parent="." instance=ExtResource("4_ln2h6")]
