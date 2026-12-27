@@ -51,7 +51,6 @@ public partial class Pipes : Node2D
 
 	private void OnScreenExited()
 	{
-		GD.Print($"{this.Name}: On Screen Exited!");
 		_isSetForDestruction = true;
 	}
 
@@ -62,10 +61,10 @@ public partial class Pipes : Node2D
 
 	private void OnLaserFlashAnimationFinished(StringName animationName)
 	{
-		GD.Print($"{this.Name}: On Laser Flash Animation Finished!");
 		if (animationName == _uniqueAnimationName)
 		{
 			_laserAnimator.GetAnimationLibrary("").RemoveAnimation(_uniqueAnimationName);
+			
 			QueueFree();
 		}
 	}
@@ -128,7 +127,6 @@ public partial class Pipes : Node2D
 	private void SetAnimationLoopMode(Animation.LoopModeEnum loopMode)
 	{
 		_uniqueFlashAnimation.LoopMode = loopMode;
-		GD.Print($"{this.Name}: Set animation loop mode to: {loopMode}");
 	}
 
 	private void BeginUniqueAnimation()

@@ -30,7 +30,6 @@ public partial class Game : Node2D
 
 	private void OnSpawnTimerTimeout()
 	{
-		GD.Print("TIMEOUT!");
 		SpawnPipes();
 	}
 
