@@ -3,9 +3,9 @@ using LaserFlyer.Constants;
 
 public partial class Plane : CharacterBody2D
 {
-	[Export] AnimatedSprite2D _animator;
-
 	const float JUMP_POWER = -350.0f;
+
+	[Export] private AnimatedSprite2D _animator;
 
 	float _gravity = ProjectSettings.GetSetting("physics/2d/default_gravity").AsSingle(); // returns float from Variant
 
