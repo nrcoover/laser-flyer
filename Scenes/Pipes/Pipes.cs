@@ -9,8 +9,11 @@ public partial class Pipes : Node2D
 
 	[ExportGroup("Components")]
 	[Export] private VisibleOnScreenNotifier2D _visibleNotifier;
+	[Export] private Laser _laser;
 	[Export] private AnimationPlayer _laserAnimator;
 	[Export] private Timer _lifeTimer;
+	[Export] private Area2D _upperPipe;
+	[Export] private Area2D _lowerPipe;
 	
 
 	private Animation _uniqueFlashAnimation;
@@ -47,6 +50,9 @@ public partial class Pipes : Node2D
 		_visibleNotifier.ScreenExited += OnScreenExited;
 		_lifeTimer.Timeout += OnSelfDestructTimeout;
 		_laserAnimator.AnimationFinished += OnLaserFlashAnimationFinished;
+		_upperPipe.BodyEntered += OnPipeBodyEntered;
+		_lowerPipe.BodyEntered += OnPipeBodyEntered;
+		_laser.BodyExited += OnLaserBodyExited;
 	}
 
 	private void OnScreenExited()
@@ -64,8 +70,24 @@ public partial class Pipes : Node2D
 		if (animationName == _uniqueAnimationName)
 		{
 			_laserAnimator.GetAnimationLibrary("").RemoveAnimation(_uniqueAnimationName);
-			
+
 			QueueFree();
+		}
+	}
+
+	private void OnPipeBodyEntered(Node2D body)
+	{
+		if (body is Plane)
+		{
+			(body as Plane).Die();
+		}
+	}
+
+	private void OnLaserBodyExited(Node2D body)
+	{
+		if (body is Plane)
+		{
+			GD.Print("Point Scored!");
 		}
 	}
 

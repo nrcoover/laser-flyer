@@ -4,19 +4,22 @@
 [ext_resource type="Script" uid="uid://c5q1gyk7n32hw" path="res://Scenes/Pipes/Pipes.cs" id="1_u8oov"]
 [ext_resource type="PackedScene" uid="uid://cpunmvanq4ptq" path="res://Scenes/Pipe/Pipe.tscn" id="2_u8oov"]
 
-[node name="Pipes" type="Node2D" node_paths=PackedStringArray("_visibleNotifier", "_laserAnimator", "_lifeTimer")]
+[node name="Pipes" type="Node2D" node_paths=PackedStringArray("_visibleNotifier", "_laser", "_laserAnimator", "_lifeTimer", "_upperPipe", "_lowerPipe")]
 script = ExtResource("1_u8oov")
 _visibleNotifier = NodePath("VisibleNotifier")
+_laser = NodePath("Laser")
 _laserAnimator = NodePath("Laser/AnimationPlayer")
 _lifeTimer = NodePath("LifeTimer")
+_upperPipe = NodePath("UpperPipe")
+_lowerPipe = NodePath("LowerPipe")
 
 [node name="Laser" parent="." instance=ExtResource("1_nqmk8")]
 
-[node name="Upper" parent="." instance=ExtResource("2_u8oov")]
+[node name="UpperPipe" parent="." instance=ExtResource("2_u8oov")]
 position = Vector2(0, -90)
 rotation = 3.1415927
 
-[node name="Lower" parent="." instance=ExtResource("2_u8oov")]
+[node name="LowerPipe" parent="." instance=ExtResource("2_u8oov")]
 position = Vector2(0, 90)
 
 [node name="VisibleNotifier" type="VisibleOnScreenNotifier2D" parent="."]

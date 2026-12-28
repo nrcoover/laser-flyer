@@ -5,7 +5,7 @@ public partial class Plane : CharacterBody2D
 {
 	const float JUMP_POWER = -350.0f;
 
-	[Export] private AnimatedSprite2D _animator;
+	[Export] private AnimationPlayer _animator;
 
 	float _gravity = ProjectSettings.GetSetting("physics/2d/default_gravity").AsSingle(); // returns float from Variant
 
@@ -29,6 +29,11 @@ public partial class Plane : CharacterBody2D
 			_jumped = true;
 		}
   }
+
+	public void Die()
+	{
+    Helper.Instance.PauseGame();
+	}
 
 	private float CalculateGravity(double delta)
 	{
@@ -61,6 +66,8 @@ public partial class Plane : CharacterBody2D
 
 		velocity.Y = JUMP_POWER;
 
+		PlayJumpAnimation();
+
 		return velocity;
 	}
 
@@ -72,9 +79,8 @@ public partial class Plane : CharacterBody2D
 		}
 	}
 
-	private void Die()
+	private void PlayJumpAnimation()
 	{
-		SetPhysicsProcess(false);
-		_animator.Stop();
+		_animator.Play(Constants.Animations.Plane.Rotate);
 	}
 }
