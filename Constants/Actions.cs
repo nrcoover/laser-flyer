@@ -6,5 +6,10 @@ namespace LaserFlyer.Constants
 		{
 			public static readonly string Jump = "jump";
 		}
+
+		public static class NativeActions
+		{
+			public static readonly string UiCancel = "ui_cancel";
+		}
 	}
 }

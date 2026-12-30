@@ -1,0 +1,13 @@
+using Godot;
+using LaserFlyer.Constants;
+
+public partial class MainMenu : Control
+{
+  public override void _UnhandledInput(InputEvent @event)
+  {
+    if (@event.IsActionPressed(Constants.NativeActions.UiCancel))
+    {
+      GameManager.LoadGame();
+    }
+  }
+}

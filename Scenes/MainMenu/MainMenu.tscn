@@ -1,7 +1,8 @@
-[gd_scene load_steps=9 format=3 uid="uid://c0vojli7geexl"]
+[gd_scene load_steps=10 format=3 uid="uid://c0vojli7geexl"]
 
 [ext_resource type="LabelSettings" uid="uid://c3kvopdjmusdl" path="res://Resources/Fonts/LabelWhite72.tres" id="1_cdkru"]
 [ext_resource type="Texture2D" uid="uid://ddoakngch3csi" path="res://Assets/background/sky.png" id="1_kpx3y"]
+[ext_resource type="Script" uid="uid://c272y7duprptn" path="res://Scenes/MainMenu/MainMenu.cs" id="1_vapy7"]
 [ext_resource type="LabelSettings" uid="uid://covk07q2lpmyt" path="res://Resources/Fonts/LabelWhite24.tres" id="2_c7oo3"]
 [ext_resource type="LabelSettings" uid="uid://dfjkm81o70s0k" path="res://Resources/Fonts/LabelWhite48.tres" id="3_ua038"]
 [ext_resource type="AudioStream" uid="uid://78lj6k01epl1" path="res://Assets/audio/bgm_menu.mp3" id="5_ua038"]
@@ -52,6 +53,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_vapy7")
 
 [node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 1
