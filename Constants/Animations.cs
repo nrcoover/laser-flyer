@@ -13,6 +13,11 @@ namespace LaserFlyer.Constants
 			{
 				public static readonly string Rotate = "rotate";
 			}
+
+			public static class Menu
+			{
+				public static readonly string Flash = "flash";
+			}
 		}
 	}
 }
