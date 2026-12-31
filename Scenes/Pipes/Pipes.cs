@@ -1,3 +1,4 @@
+using System;
 using Godot;
 using LaserFlyer.Constants;
 
@@ -41,12 +42,18 @@ public partial class Pipes : Node2D
 		}
 	}
 
+  public override void _ExitTree()
+  {
+    UnsubscribeFromSignals();
+  }
+
 
 
 #region Signals
 
 	private void SubscribeToSignals()
 	{
+		SignalManager.Instance.PlaneDied += OnPlaneDied;
 		_visibleNotifier.ScreenExited += OnScreenExited;
 		_lifeTimer.Timeout += OnSelfDestructTimeout;
 		_laserAnimator.AnimationFinished += OnLaserFlashAnimationFinished;
@@ -55,7 +62,17 @@ public partial class Pipes : Node2D
 		_laser.BodyExited += OnLaserBodyExited;
 	}
 
-	private void OnScreenExited()
+	private void UnsubscribeFromSignals()
+	{
+		SignalManager.Instance.PlaneDied -= OnPlaneDied;
+	}
+
+  private void OnPlaneDied()
+  {
+    DisconnectLaser();
+  }
+
+  private void OnScreenExited()
 	{
 		_isSetForDestruction = true;
 	}
@@ -88,6 +105,23 @@ public partial class Pipes : Node2D
 		if (body is Plane)
 		{
 			SignalManager.EmitPointScored();
+			DisconnectLaser();
+		}
+	}
+
+	private void DisconnectLaser()
+	{
+		// this if block prevents crashes when attempting to disconnect from
+		// pipes instances that have already been removed from the scene.
+		if (_laser.IsConnected(
+			Area2D.SignalName.BodyExited,
+			Callable.From<Pipes>(OnLaserBodyExited)
+		))
+		{
+			// if the plane is overlapping the laser body when the scene exits,
+			// then a "body exit" event will be triggered, resulting in a
+			// false scored point. Disconnecting prevents this from happening.
+			_laser.BodyExited -= OnLaserBodyExited;
 		}
 	}
 
