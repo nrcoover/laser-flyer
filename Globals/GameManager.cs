@@ -12,7 +12,7 @@ public partial class GameManager : Node
 
   public override void _Ready()
   {
-    Instance = this;
+    Instance ??= this;
   }
 
   public static void LoadMainMenu()

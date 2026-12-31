@@ -5,41 +5,37 @@ public partial class GameUi : Control
 {
   [Export] private Label _gameOverLabel;
 
-  private Plane plane;
-
-  public override void _UnhandledInput(InputEvent @event)
+  
+	public override void _UnhandledInput(InputEvent @event)
   {
-    // if (@event.IsActionPressed("testkey"))
-    // {
-    //   GD.Print("TODO: Please setup this key!");
-    // }
+    if (@event.IsActionPressed(Constants.NativeActions.UiCancel))
+    {
+      GameManager.LoadMainMenu();
+    }
   }
 
   public override void _Ready()
   {
-    GetPlayerPlaneReference();
     SubscribeToSignals();
+  }
+
+  public override void _ExitTree()
+  {
+    UnsubscribeFromSignals();
   }
 
   private void SubscribeToSignals()
   {
-    plane.PlaneDied += OnPlaneDied;
+    SignalManager.Instance.PlaneDied += OnPlaneDied;
+  }
+
+  private void UnsubscribeFromSignals()
+  {
+    SignalManager.Instance.PlaneDied -= OnPlaneDied;
   }
 
   private void OnPlaneDied()
   {
     _gameOverLabel.Show();
-  }
-
-
-  private void GetPlayerPlaneReference()
-  {
-    plane = GetTree().GetFirstNodeInGroup(Constants.Groups.Scene.Plane) as Plane;
-
-    if (plane == null)
-    {
-      GD.PrintErr("No Player Plane Found in scene!");
-      QueueFree();
-    }
   }
 }

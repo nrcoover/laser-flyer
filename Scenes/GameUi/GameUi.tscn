@@ -5,6 +5,7 @@
 [ext_resource type="LabelSettings" uid="uid://dfjkm81o70s0k" path="res://Resources/Fonts/LabelWhite48.tres" id="2_anb74"]
 
 [node name="GameUi" type="Control" node_paths=PackedStringArray("_gameOverLabel")]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

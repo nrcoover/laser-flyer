@@ -1,5 +1,4 @@
 using Godot;
-using LaserFlyer.Constants;
 
 public partial class Game : Node2D
 {
@@ -19,14 +18,6 @@ public partial class Game : Node2D
 		SubscribeToSignals();
 		SpawnPipes();
 	}
-
-	public override void _UnhandledInput(InputEvent @event)
-  {
-    if (@event.IsActionPressed(Constants.NativeActions.UiCancel))
-    {
-      GameManager.LoadMainMenu();
-    }
-  }
 
 
 

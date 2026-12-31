@@ -5,8 +5,6 @@ public partial class Plane : CharacterBody2D
 {
 	const float JUMP_POWER = -350.0f;
 
-	[Signal] public delegate void PlaneDiedEventHandler();
-
 	[Export] private AnimationPlayer _animator;
 
 	float _gravity = ProjectSettings.GetSetting("physics/2d/default_gravity").AsSingle(); // returns float from Variant
@@ -39,7 +37,7 @@ public partial class Plane : CharacterBody2D
 
 	public void Die()
 	{
-		EmitSignal(SignalName.PlaneDied);
+		SignalManager.EmitPlaneDied();
     Helper.Instance.PauseGame();
 	}
 
