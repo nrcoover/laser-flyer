@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://fuqi24i3oyk7"]
+[gd_scene load_steps=7 format=3 uid="uid://fuqi24i3oyk7"]
 
 [ext_resource type="Script" uid="uid://bx63eyxqao3oj" path="res://Scenes/Game/Game.cs" id="1_iukft"]
 [ext_resource type="Texture2D" uid="uid://bhh5jqabgyd1g" path="res://Assets/background/rocks_2.png" id="2_gwu2e"]
 [ext_resource type="PackedScene" uid="uid://dufh58yvyaq3n" path="res://Scenes/Plane/Plane.tscn" id="3_xbxml"]
 [ext_resource type="PackedScene" uid="uid://cf0tx75q1lphj" path="res://Scenes/WorldBarriers/WorldBarriers.tscn" id="4_ln2h6"]
 [ext_resource type="PackedScene" uid="uid://y5ofv0ulqmyu" path="res://Scenes/Pipes/Pipes.tscn" id="5_y3kpf"]
+[ext_resource type="PackedScene" uid="uid://cyfnhhqxoptt0" path="res://Scenes/GameUi/GameUi.tscn" id="6_3k6gv"]
 
 [node name="Game" type="Node2D" node_paths=PackedStringArray("_spawnTimer", "_upperSpawnPoint", "_lowerSpawnPoint", "_pipesContainer")]
 script = ExtResource("1_iukft")
@@ -34,3 +35,7 @@ position = Vector2(1300, 474)
 [node name="SpawnTimer" type="Timer" parent="."]
 wait_time = 3.0
 autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="GameUi" parent="CanvasLayer" instance=ExtResource("6_3k6gv")]
