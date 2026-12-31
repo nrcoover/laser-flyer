@@ -87,7 +87,7 @@ public partial class Pipes : Node2D
 	{
 		if (body is Plane)
 		{
-			GD.Print("Point Scored!");
+			SignalManager.EmitPointScored();
 		}
 	}
 

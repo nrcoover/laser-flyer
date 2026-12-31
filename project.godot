@@ -21,6 +21,7 @@ Constants="*res://Constants/Constants.cs"
 Helper="*res://Globals/Helper.cs"
 GameManager="*res://Globals/GameManager.cs"
 SignalManager="*res://Globals/SignalManager.cs"
+SaveDataManager="*res://Globals/SaveDataManager.cs"
 
 [display]
 
