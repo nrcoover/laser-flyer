@@ -46,7 +46,7 @@ _data = {
 &"flash": SubResource("Animation_vapy7")
 }
 
-[node name="MainMenu" type="Control"]
+[node name="MainMenu" type="Control" node_paths=PackedStringArray("_highScoreLabel")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -54,6 +54,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vapy7")
+_highScoreLabel = NodePath("MarginContainer/HighScoreLabel")
 
 [node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 1
