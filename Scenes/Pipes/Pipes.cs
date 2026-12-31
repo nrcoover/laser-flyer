@@ -20,6 +20,7 @@ public partial class Pipes : Node2D
 	private Animation _uniqueFlashAnimation;
 	private bool _isSetForDestruction;
 	private bool _destructionCheckHandled;
+	private bool _laserIsActive = true;
 	private string _uniqueAnimationName;
 
 
@@ -113,15 +114,13 @@ public partial class Pipes : Node2D
 	{
 		// this if block prevents crashes when attempting to disconnect from
 		// pipes instances that have already been removed from the scene.
-		if (_laser.IsConnected(
-			Area2D.SignalName.BodyExited,
-			Callable.From<Pipes>(OnLaserBodyExited)
-		))
+		if (_laserIsActive)
 		{
 			// if the plane is overlapping the laser body when the scene exits,
 			// then a "body exit" event will be triggered, resulting in a
 			// false scored point. Disconnecting prevents this from happening.
 			_laser.BodyExited -= OnLaserBodyExited;
+			_laserIsActive = false;
 		}
 	}
 
