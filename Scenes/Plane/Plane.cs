@@ -5,11 +5,18 @@ public partial class Plane : CharacterBody2D
 {
 	const float JUMP_POWER = -350.0f;
 
+	[Signal] public delegate void PlaneDiedEventHandler();
+
 	[Export] private AnimationPlayer _animator;
 
 	float _gravity = ProjectSettings.GetSetting("physics/2d/default_gravity").AsSingle(); // returns float from Variant
 
 	bool _jumped = false;
+
+  public override void _EnterTree()
+  {
+    AddToGroup(Constants.Groups.Scene.Plane);
+  }
 
 	public override void _Ready()
 	{
@@ -32,6 +39,7 @@ public partial class Plane : CharacterBody2D
 
 	public void Die()
 	{
+		EmitSignal(SignalName.PlaneDied);
     Helper.Instance.PauseGame();
 	}
 
