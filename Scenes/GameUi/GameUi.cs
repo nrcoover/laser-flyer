@@ -1,14 +1,23 @@
+using System;
 using Godot;
 using LaserFlyer.Constants;
 
 public partial class GameUi : Control
 {
+  [ExportGroup("Components")]
   [Export] private Label _gameOverLabel;
-
+  [Export] private Label _PressSpaceLabel;
+  [Export] private Timer _gameOverWaitTimer;
+  [Export] private AudioStreamPlayer _gameOverSound;
   
 	public override void _UnhandledInput(InputEvent @event)
   {
     if (@event.IsActionPressed(Constants.NativeActions.UiCancel))
+    {
+      GameManager.LoadMainMenu();
+    }
+
+    if (_PressSpaceLabel.Visible && @event.IsActionPressed(Constants.Actions.Jump))
     {
       GameManager.LoadMainMenu();
     }
@@ -34,6 +43,7 @@ public partial class GameUi : Control
     // );
 
     SignalManager.Instance.PlaneDied += OnPlaneDied;
+    _gameOverWaitTimer.Timeout += OnGameOverWaitTimerTimeout;
   }
 
   private void UnsubscribeFromSignals()
@@ -44,5 +54,13 @@ public partial class GameUi : Control
   private void OnPlaneDied()
   {
     _gameOverLabel.Show();
+    _gameOverWaitTimer.Start();
+    _gameOverSound.Play();
+  }
+
+  private void OnGameOverWaitTimerTimeout()
+  {
+    _gameOverLabel.Hide();
+    _PressSpaceLabel.Show();
   }
 }
