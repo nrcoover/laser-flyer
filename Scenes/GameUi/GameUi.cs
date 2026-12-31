@@ -19,20 +19,27 @@ public partial class GameUi : Control
     SubscribeToSignals();
   }
 
-  public override void _ExitTree()
-  {
-    UnsubscribeFromSignals();
-  }
+  // public override void _ExitTree()
+  // {
+  //   UnsubscribeFromSignals();
+  // }
 
   private void SubscribeToSignals()
   {
-    SignalManager.Instance.PlaneDied += OnPlaneDied;
+    // SignalManager.Instance.PlaneDied += OnPlaneDied;
+
+    // Alternative way of handling global signal connections
+    // Handles subscribing and unsubscribing, so ExitTree disconnect is unnecessary.
+    SignalManager.Instance.Connect(
+      SignalManager.SignalName.PlaneDied,
+      Callable.From(OnPlaneDied)
+    );
   }
 
-  private void UnsubscribeFromSignals()
-  {
-    SignalManager.Instance.PlaneDied -= OnPlaneDied;
-  }
+  // private void UnsubscribeFromSignals()
+  // {
+  //   SignalManager.Instance.PlaneDied -= OnPlaneDied;
+  // }
 
   private void OnPlaneDied()
   {
