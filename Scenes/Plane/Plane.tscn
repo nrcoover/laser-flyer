@@ -1,7 +1,8 @@
-[gd_scene load_steps=11 format=3 uid="uid://dufh58yvyaq3n"]
+[gd_scene load_steps=12 format=3 uid="uid://dufh58yvyaq3n"]
 
 [ext_resource type="Texture2D" uid="uid://ilbl50kh6f0o" path="res://Assets/plane/planes_sheet.png" id="1_c1i0r"]
 [ext_resource type="Script" uid="uid://ot16jxiwek2o" path="res://Scenes/Plane/Plane.cs" id="1_p0ear"]
+[ext_resource type="AudioStream" uid="uid://cagrb4a8mv6ev" path="res://Assets/audio/engine.mp3" id="3_kvaiv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_p0ear"]
 atlas = ExtResource("1_c1i0r")
@@ -76,9 +77,10 @@ _data = {
 &"rotate": SubResource("Animation_p0ear")
 }
 
-[node name="Plane" type="CharacterBody2D" node_paths=PackedStringArray("_animator")]
+[node name="Plane" type="CharacterBody2D" node_paths=PackedStringArray("_animator", "_engineSound")]
 script = ExtResource("1_p0ear")
 _animator = NodePath("AnimationPlayer")
+_engineSound = NodePath("EngineSound")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 scale = Vector2(0.75, 0.75)
@@ -95,3 +97,9 @@ shape = SubResource("CircleShape2D_c1i0r")
 libraries = {
 &"": SubResource("AnimationLibrary_kvaiv")
 }
+
+[node name="EngineSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_kvaiv")
+volume_db = -6.0
+autoplay = true
+parameters/looping = true

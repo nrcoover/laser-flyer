@@ -15,6 +15,7 @@ public partial class Pipes : Node2D
 	[Export] private Timer _lifeTimer;
 	[Export] private Area2D _upperPipe;
 	[Export] private Area2D _lowerPipe;
+	[Export] private AudioStreamPlayer2D _scoreSound;
 	
 
 	private Animation _uniqueFlashAnimation;
@@ -105,6 +106,7 @@ public partial class Pipes : Node2D
 	{
 		if (body is Plane)
 		{
+			_scoreSound.Play();
 			SignalManager.EmitPointScored();
 			DisconnectLaser();
 		}

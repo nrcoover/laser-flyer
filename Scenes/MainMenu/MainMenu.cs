@@ -10,7 +10,8 @@ public partial class MainMenu : Control
 
   public override void _UnhandledInput(InputEvent @event)
   {
-    if (@event.IsActionPressed(Constants.NativeActions.UiCancel))
+    if (@event.IsActionPressed(Constants.NativeActions.UiCancel)
+      || @event.IsActionPressed(Constants.Actions.Jump))
     {
       GameManager.LoadGame();
     }
