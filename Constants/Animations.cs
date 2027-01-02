@@ -22,6 +22,7 @@ namespace LaserFlyer.Constants
 			public static class Loading
 			{
 				public static readonly string Flash="flash";
+				public static readonly string Fade="fade";
 			}
 		}
 	}
