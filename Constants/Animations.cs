@@ -18,6 +18,11 @@ namespace LaserFlyer.Constants
 			{
 				public static readonly string Flash = "flash";
 			}
+
+			public static class Loading
+			{
+				public static readonly string Flash="flash";
+			}
 		}
 	}
 }
