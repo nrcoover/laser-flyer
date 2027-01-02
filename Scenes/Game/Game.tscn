@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3 uid="uid://fuqi24i3oyk7"]
 
 [ext_resource type="Script" uid="uid://bx63eyxqao3oj" path="res://Scenes/Game/Game.cs" id="1_iukft"]
-[ext_resource type="Texture2D" uid="uid://bhh5jqabgyd1g" path="res://Assets/background/rocks_2.png" id="2_gwu2e"]
+[ext_resource type="PackedScene" uid="uid://j37jkrfc5hjh" path="res://Scenes/ScrollingBackground/ScrollingBackground.tscn" id="3_3k6gv"]
 [ext_resource type="PackedScene" uid="uid://dufh58yvyaq3n" path="res://Scenes/Plane/Plane.tscn" id="3_xbxml"]
 [ext_resource type="PackedScene" uid="uid://cf0tx75q1lphj" path="res://Scenes/WorldBarriers/WorldBarriers.tscn" id="4_ln2h6"]
 [ext_resource type="PackedScene" uid="uid://y5ofv0ulqmyu" path="res://Scenes/Pipes/Pipes.tscn" id="5_y3kpf"]
@@ -15,9 +15,8 @@ _upperSpawnPoint = NodePath("UpperPipesSpawn")
 _lowerSpawnPoint = NodePath("LowerPipesSpawn")
 _pipesContainer = NodePath("PipesContainer")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(328, 290)
-texture = ExtResource("2_gwu2e")
+[node name="ScrollingBackground" parent="." instance=ExtResource("3_3k6gv")]
+scale = Vector2(0.6, 0.6)
 
 [node name="Plane" parent="." instance=ExtResource("3_xbxml")]
 position = Vector2(132, 203)

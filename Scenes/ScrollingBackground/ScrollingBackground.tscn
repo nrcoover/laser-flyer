@@ -1,0 +1,45 @@
+[gd_scene load_steps=6 format=3 uid="uid://j37jkrfc5hjh"]
+
+[ext_resource type="Texture2D" uid="uid://ddoakngch3csi" path="res://Assets/background/sky.png" id="1_g4yqv"]
+[ext_resource type="Texture2D" uid="uid://ii5f72xd82nm" path="res://Assets/background/clouds_1.png" id="1_n58b0"]
+[ext_resource type="Texture2D" uid="uid://drtgticguanp2" path="res://Assets/background/clouds_2.png" id="2_tu3cq"]
+[ext_resource type="Texture2D" uid="uid://dimvmn18ep4dq" path="res://Assets/background/rocks_1.png" id="3_5t0tr"]
+[ext_resource type="Texture2D" uid="uid://bhh5jqabgyd1g" path="res://Assets/background/rocks_2.png" id="4_g4yqv"]
+
+[node name="ScrollingBackground" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_g4yqv")
+centered = false
+
+[node name="Parallax2D" type="Parallax2D" parent="."]
+repeat_size = Vector2(1920, 0)
+autoscroll = Vector2(-10, 0)
+
+[node name="Clouds1" type="Sprite2D" parent="Parallax2D"]
+texture = ExtResource("1_n58b0")
+centered = false
+
+[node name="Parallax2D2" type="Parallax2D" parent="."]
+repeat_size = Vector2(1920, 0)
+autoscroll = Vector2(-30, 0)
+
+[node name="Clouds2" type="Sprite2D" parent="Parallax2D2"]
+texture = ExtResource("2_tu3cq")
+centered = false
+
+[node name="Parallax2D3" type="Parallax2D" parent="."]
+repeat_size = Vector2(1920, 0)
+autoscroll = Vector2(-50, 0)
+
+[node name="Rocks1" type="Sprite2D" parent="Parallax2D3"]
+texture = ExtResource("3_5t0tr")
+centered = false
+
+[node name="Parallax2D4" type="Parallax2D" parent="."]
+repeat_size = Vector2(1920, 0)
+autoscroll = Vector2(-80, 0)
+
+[node name="Rocks2" type="Sprite2D" parent="Parallax2D4"]
+texture = ExtResource("4_g4yqv")
+centered = false
